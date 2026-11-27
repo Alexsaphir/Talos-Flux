@@ -1,26 +1,17 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: ext-postgres-operator
-spec:
-  interval: 1h
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 3.0.0
-  url: oci://ghcr.io/movetokube/postgres-operator/charts/ext-postgres-operator
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: ext-postgres-operator
 spec:
   interval: 15m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: ext-postgres-operator
+    spec:
+      interval: 1h
+      url: oci://ghcr.io/movetokube/postgres-operator/charts/ext-postgres-operator
+      ref:
+        tag: 3.0.0
 
   valuesFrom:
     - kind: Secret

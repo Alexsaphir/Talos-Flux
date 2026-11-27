@@ -1,26 +1,17 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: gitlab-runner
-spec:
-  interval: 5m
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 0.95.1
-  url: oci://ocharted.alexsaphir.com/charts.gitlab.io/gitlab-runner
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: &app gitlab-runner
 spec:
   interval: 15m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      interval: 5m
+      url: oci://ocharted.alexsaphir.com/charts.gitlab.io/gitlab-runner
+      ref:
+        tag: 0.95.1
 
   values:
     nameOverride: *app

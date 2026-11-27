@@ -1,26 +1,17 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: renovate-operator
-spec:
-  interval: 1h
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 7.0.0
-  url: oci://ghcr.io/mogenius/helm-charts/renovate-operator
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: &name renovate-operator
 spec:
   interval: 15m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *name
+    spec:
+      interval: 1h
+      url: oci://ghcr.io/mogenius/helm-charts/renovate-operator
+      ref:
+        tag: 7.0.0
 
   values:
     fullnameOverride: *name

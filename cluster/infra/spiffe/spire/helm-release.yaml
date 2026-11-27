@@ -2,12 +2,15 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app spire
+  name: spire
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ocharted.alexsaphir.com/spiffe.github.io/helm-charts-hardened/spire
+      ref:
+        tag: 0.31.1
 
   dependsOn:
     - name: spire-crds

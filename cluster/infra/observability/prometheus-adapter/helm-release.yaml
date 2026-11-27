@@ -1,26 +1,16 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: prometheus-adapter
-spec:
-  interval: 1h
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 5.4.2
-  url: oci://ghcr.io/prometheus-community/charts/prometheus-adapter
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: prometheus-adapter
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: prometheus-adapter
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-adapter
+      ref:
+        tag: 5.4.2
 
   values:
     logLevel: 1

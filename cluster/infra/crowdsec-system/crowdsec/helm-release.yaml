@@ -5,9 +5,12 @@ metadata:
   name: crowdsec
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: crowdsec
+    spec:
+      url: oci://ghcr.io/crowdsecurity/helm-charts/crowdsec
+      ref:
+        tag: 0.24.3
 
   install:
     disableSchemaValidation: true # the chart schema rejects the kubernetes acquisition source

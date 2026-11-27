@@ -1,26 +1,17 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: radar
-spec:
-  interval: 5m
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 1.22.1
-  url: oci://ocharted.alexsaphir.com/skyhook-io.github.io/helm-charts/radar
----
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: &app radar
 spec:
   interval: 15m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      interval: 5m
+      url: oci://ocharted.alexsaphir.com/skyhook-io.github.io/helm-charts/radar
+      ref:
+        tag: 1.22.1
 
   values:
     fullnameOverride: *app
