@@ -12,7 +12,7 @@ spec:
     substitute:
       APP: *app
       PVC_NAME: *app
-      KOPIUR_CAPACITY: 5Gi
+      KOPIUR_CAPACITY: 20Gi
       KOPIUR_PUID: '65532'
       KOPIUR_PGID: '65532'
 
