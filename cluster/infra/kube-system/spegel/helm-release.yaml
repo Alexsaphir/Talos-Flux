@@ -23,13 +23,6 @@ spec:
     name: spegel
 
   values:
-    grafanaDashboard:
-      enabled: true
-      mode: GrafanaOperator
-      grafanaOperator:
-        matchLabels:
-          grafana.internal/instance: grafana
-
     service:
       registry:
         hostPort: 29999
