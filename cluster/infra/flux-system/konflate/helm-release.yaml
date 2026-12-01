@@ -15,6 +15,8 @@ spec:
   values:
     config:
       repo: gitlab://gitlab.alexsaphir.com/Homelab/Talos-Flux
+      clusterPath: cluster/flux/cluster
+
       statusChecks: true
       prComments: true
       publicUrl: https://{{ .Release.Name }}.${DOMAIN_NAME}
