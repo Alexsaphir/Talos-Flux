@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts-mirror/dcgm-exporter
       ref:
-        tag: 4.9.0
+        tag: 4.10.0
 
   values:
     runtimeClassName: nvidia
