@@ -12,7 +12,7 @@
     'local>Homelab/Talos-Flux//.gitlab/renovate/labels.json5',
     'local>Homelab/Talos-Flux//.gitlab/renovate/packageRules.json5',
     'local>Homelab/Talos-Flux//.gitlab/renovate/automerge.json5',
-    'local>Homelab/Talos-Flux//.gitlab/renovate/postgres.json5',
+    'local>Homelab/Talos-Flux//.gitlab/renovate/postgresql.json5',
     ':enablePreCommit',
     'security:openssf-scorecard',
     ':timezone(Europe/Paris)',
