@@ -17,7 +17,7 @@ packages:
   - name: oxc-project/oxc/oxfmt@oxfmt_v0.80.0
 
   # Secrets
-  - name: FiloSottile/age@v1.3.2
+  - name: FiloSottile/age@v1.4.0
   - name: mozilla/sops@v3.13.3
   - name: bitwarden/sdk-sm@bws-v2.1.0
 
