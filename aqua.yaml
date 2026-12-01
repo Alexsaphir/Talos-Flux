@@ -8,7 +8,7 @@ registries:
 packages:
   # Utils
   - name: direnv/direnv@v2.38.2
-  - name: go-task/task@v3.54.0
+  - name: go-task/task@v3.55.0
 
   # JSON/YAML utils
   - name: homeport/dyff@v1.12.0
