@@ -11,7 +11,7 @@ spec:
       interval: 5m
       url: oci://ocharted.alexsaphir.com/charts.gitlab.io/gitlab-runner
       ref:
-        tag: 0.95.1
+        tag: 0.95.2
 
   values:
     nameOverride: *app
