@@ -11,7 +11,7 @@ spec:
       interval: 5m
       url: oci://ocharted.alexsaphir.com/skyhook-io.github.io/helm-charts/radar
       ref:
-        tag: 1.22.2
+        tag: 1.23.0
 
   values:
     fullnameOverride: *app
