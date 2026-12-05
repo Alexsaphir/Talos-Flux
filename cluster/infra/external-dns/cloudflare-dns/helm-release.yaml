@@ -9,7 +9,7 @@ spec:
     kind: OCIRepository
     spec:
       interval: 5m
-      url: oci://ocharted.alexsaphir.com/kubernetes-sigs.github.io/external-dns/external-dns
+      url: oci://registry.k8s.io/external-dns/charts/external-dns
       ref:
         tag: 1.24.0
 
