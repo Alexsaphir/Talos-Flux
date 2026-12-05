@@ -20,7 +20,7 @@ spec:
   secretName: cluster-signed-issuer-secret
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
   issuerRef:
     name: cluster-selfsigned-issuer
     kind: ClusterIssuer

@@ -15,7 +15,7 @@ spec:
 
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
 
   duration: 160h
