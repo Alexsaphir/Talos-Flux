@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: docker.io/pgsty/silo
-              tag: RELEASE.2026-11-12T00-00-00Z
+              tag: RELEASE.2026-12-07T07-00-00Z
 
             args: [ 'server', '/data', '--console-address', ':9001' ]
 
