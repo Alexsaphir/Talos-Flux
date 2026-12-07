@@ -6,6 +6,7 @@ resources:
   - helm-release.yaml
   - scrape-config.yaml
   - grafana-dashboard.yaml
+  - mutating-admission-policy.yaml
 
 configMapGenerator:
   - name: flux-metrics-configmap
