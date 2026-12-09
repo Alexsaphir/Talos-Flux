@@ -4,7 +4,7 @@
 # https://aquaproj.github.io/
 registries:
   - type: standard
-    ref: v4.598.0 # renovate: depName=aquaproj/aqua-registry
+    ref: v4.599.0 # renovate: depName=aquaproj/aqua-registry
 packages:
   # Utils
   - name: direnv/direnv@v2.38.2
@@ -22,7 +22,7 @@ packages:
   - name: bitwarden/sdk-sm@bws-v2.1.0
 
   # Talos
-  - name: siderolabs/talos@v1.14.7
+  - name: siderolabs/talos@v1.14.8
   - name: postfinance/topf@v0.6.2
 
   # Cluster
@@ -30,7 +30,7 @@ packages:
   - name: cilium/cilium-cli@v0.20.3
 
   # Kubernetes
-  - name: kubernetes/kubectl@v1.37.3
+  - name: kubernetes/kubectl@v1.37.4
   - name: kubernetes-sigs/krew@v0.5.0
   - name: brumhard/krewfile@v0.7.0
 
