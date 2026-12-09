@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: gitlab/gitlab-ee
-              tag: 19.6.2-ee.0
+              tag: 19.6.3-ee.0
 
             env:
               TZ: ${TIMEZONE}
