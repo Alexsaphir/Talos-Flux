@@ -31,7 +31,7 @@ spec:
           app:
             image:
               repository: axllent/mailpit
-              tag: v1.34.1
+              tag: v1.35.0
 
             args:
               - --database
