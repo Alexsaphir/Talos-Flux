@@ -24,7 +24,6 @@ env:
 includes:
   talos: .taskfiles/talos
   bootstrap: .taskfiles/bootstrap
-  flux-local: .taskfiles/flux-local
   backup: .taskfiles/backup
   debug: .taskfiles/debug
 
