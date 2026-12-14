@@ -24,3 +24,13 @@ contents: |
   noatime=True
   rsize=1048576
   wsize=1048576
+---
+# NFS readahead (nfsrahead extension)
+apiVersion: v1alpha1
+kind: EtcFileConfig
+name: nfs.conf
+mode: 0o644
+contents: |
+  [nfsrahead]
+  nfs4=16384
+  default=128

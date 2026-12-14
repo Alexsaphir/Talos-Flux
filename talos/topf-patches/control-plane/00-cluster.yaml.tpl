@@ -1,20 +1,19 @@
 ---
-cluster:
-  # Not deprecated in v1.14 — stays in the v1alpha1 document.
-  etcd:
-    extraArgs:
-      listen-metrics-urls: http://0.0.0.0:2381
-      # tune etcd for slower disk latency & higher network RTT (JJGadgets)
-      heartbeat-interval: '500'
-      election-timeout: '5000'
-      # Prevent database bloat with auto-compaction
-      auto-compaction-mode: periodic
-      auto-compaction-retention: '1h'
-    advertisedSubnets:
-      - {{ .Data.nodeSubnetV4 }}
-      - {{ .Data.nodeSubnetV6 }}
+apiVersion: v1alpha1
+kind: EtcdMemberConfig
+advertisedSubnets:
+  - {{ .Data.nodeSubnetV4 }}
+  - {{ .Data.nodeSubnetV6 }}
 
-# Replaces cluster.allowSchedulingO nControlPlanes:true
+extraArgs:
+  listen-metrics-urls: http://0.0.0.0:2381
+  # tune etcd for slower disk latency & higher network RTT (JJGadgets)
+  heartbeat-interval: '500'
+  election-timeout: '5000'
+  # Prevent database bloat with auto-compaction
+  auto-compaction-mode: periodic
+  auto-compaction-retention: '1h'
+
 ---
 # Allow scheduling on control-plane nodes
 apiVersion: v1alpha1

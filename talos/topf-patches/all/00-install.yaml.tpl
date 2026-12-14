@@ -8,4 +8,4 @@ provisioning:
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 annotations:
-  installerImage: factory.talos.dev/metal-installer/{{ .SchematicID }}:{{ .TalosVersion }}
+  installerImage: factory.talos.dev/metal-installer/{{ .Node.ResolvedSchematicID }}:{{ .TalosVersion }}

@@ -22,8 +22,8 @@ packages:
   - name: bitwarden/sdk-sm@bws-v2.1.0
 
   # Talos
-  - name: siderolabs/talos@v1.14.8
-  - name: postfinance/topf@v0.6.2
+  - name: siderolabs/talos@v1.15.0-rc.0
+  - name: postfinance/topf@v0.7.0-rc.0
 
   # Cluster
   - name: fluxcd/flux2@v2.10.2

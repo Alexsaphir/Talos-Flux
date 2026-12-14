@@ -5,6 +5,11 @@ machine:
     - talos.cluster.alexsaphir.com
     - 127.0.0.1 # KubePrism
 
+  features:
+    apidCheckExtKeyUsage: true
+    diskQuotaSupport: true
+    rbac: true
+
 ---
 apiVersion: v1alpha1
 kind: KubeNetworkConfig
@@ -16,5 +21,4 @@ serviceSubnets:
   - 10.43.0.0/16
   - fdd5:aa8:9535:43::/108
 
-# Was cluster.controllerManager.extraArgs.node-cidr-mask-size-ipv6 in v1alpha1.
 nodeCIDRMaskSizeIPv6: 112
