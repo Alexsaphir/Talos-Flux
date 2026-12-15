@@ -7,6 +7,3 @@ resources:
   - smartctl-exporter/ks.yaml
 
   # - unpoller/ks.yaml
-
-  # GPUs
-  - dcgm-exporter/ks.yaml
