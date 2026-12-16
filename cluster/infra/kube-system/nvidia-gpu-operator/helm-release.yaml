@@ -15,6 +15,7 @@ spec:
   values:
     nfd:
       enabled: false
+      nodefeaturerules: true
 
     # Talos provides the driver via system extension.
     driver:
@@ -33,11 +34,15 @@ spec:
     hostPaths:
       driverInstallDir: /usr/local
 
+    gfd:
+      enabled: false
+
     validator:
       cuda:
         env:
           - name: WITH_WORKLOAD
             value: 'false'
+
     operator:
       defaultRuntime: containerd
 
@@ -55,6 +60,23 @@ spec:
                 resources:
                   - name: nvidia.com/gpu
                     replicas: 4
+
+    mig:
+      strategy: none
+    migManager:
+      enabled: false
+    gds:
+      enabled: false
+    gdrcopy:
+      enabled: false
+    sandboxWorkloads:
+      enabled: false
+    vgpuManager:
+      enabled: false
+    vgpuDeviceManager:
+      enabled: false
+    vfioManager:
+      enabled: false
 
     dcgmExporter:
       env:
