@@ -323,7 +323,7 @@ spec:
       useManagedConfig: true
 
     kube-state-metrics:
-      enabled: false
+      enabled: true
     prometheus-node-exporter:
       enabled: false
 
