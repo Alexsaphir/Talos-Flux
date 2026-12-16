@@ -24,6 +24,8 @@ resources:
   - descheduler/ks.yaml
   - ksgate/ks.yaml
   - reloader/ks.yaml
+
   - fstrim/ks.yaml
+  - etcd-defrag
 
   - mailpit/ks.yaml
