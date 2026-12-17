@@ -13,7 +13,7 @@ spec:
       cnpg.io/reload: ''
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
   issuerRef:
     name: cluster-signed-issuer
     kind: ClusterIssuer
