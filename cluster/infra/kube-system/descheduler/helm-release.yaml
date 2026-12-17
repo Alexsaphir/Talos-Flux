@@ -49,6 +49,10 @@ spec:
                   - requiredDuringSchedulingIgnoredDuringExecution
 
             - name: RemovePodsViolatingNodeTaints
+              args:
+                excludedTaints:
+                  - node.cilium.io/agent-not-ready
+                  - node.kubernetes.io/unschedulable
 
             - name: RemovePodsViolatingTopologySpreadConstraint
           plugins:
