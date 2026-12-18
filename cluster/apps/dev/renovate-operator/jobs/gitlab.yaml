@@ -62,7 +62,7 @@ metadata:
 spec:
   parallelism: 4
   schedule: '0 */2 * * *'
-  image: ghcr.io/renovatebot/renovate:45.42.0
+  image: ghcr.io/renovatebot/renovate:45.43.1
 
   provider:
     name: gitlab
