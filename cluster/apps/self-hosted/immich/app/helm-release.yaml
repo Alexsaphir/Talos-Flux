@@ -181,6 +181,20 @@ spec:
       tmp:
         type: emptyDir
         advancedMounts:
+          immich:
+            app:
+              - subPath: tmp
+                path: /tmp
+              - subPath: geocode
+                path: /usr/src/app/.reverse-geocoding-dump
+              - subPath: geoname
+                path: /usr/src/app/node_modules/local-reverse-geocoder/geonames_dump
+              - subPath: transformers
+                path: /usr/src/app/.transformers_cache
+
+      tmp-model:
+        type: emptyDir
+        advancedMounts:
           machine-learning:
             app:
               - path: /tmp
