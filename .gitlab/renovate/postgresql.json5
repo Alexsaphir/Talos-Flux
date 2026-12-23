@@ -55,6 +55,17 @@
       ],
     },
     {
+      // Has to be a rule without matchUpdateTypes: majors are split before the update type is known
+      description: "PostgreSQL: propose each major separately, so the next one stays available when a newer one is only partly supported",
+      matchDepNames: [
+        "cnpg-postgresql",
+        "ghcr.io/cloudnative-pg/postgis-extension",
+        "ghcr.io/cloudnative-pg/postgresql",
+        "vchord-postgresql",
+      ],
+      separateMultipleMajor: true,
+    },
+    {
       description: "PostgreSQL major: a single PR, once every part supports it",
       groupName: "postgresql",
       matchDepNames: [
@@ -64,7 +75,6 @@
         "vchord-postgresql",
       ],
       matchUpdateTypes: ["major"],
-      separateMultipleMajor: true,
       group: {
         commitMessageTopic: "{{{groupName}}} group",
       },

@@ -15,5 +15,11 @@
       versioning: 'regex:^RELEASE\\.(?<major>\\d+)-(?<minor>\\d+)-(?<patch>\\d+)T.*Z(-(?<compatibility>.*))?$',
       matchPackageNames: ['docker.io/pgsty/silo'],
     },
+    {
+      // The default semver-coerced drops the prerelease suffix, so v1.15.0-rc.0 equals v1.15.0
+      description: 'Talos: strict semver, so that rc -> stable is seen as an update',
+      matchDatasources: ['custom.talos-factory'],
+      versioning: 'semver',
+    },
   ],
 }

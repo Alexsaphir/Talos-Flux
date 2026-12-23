@@ -42,7 +42,6 @@
       group: {
         commitMessageTopic: '{{{groupName}}} group',
       },
-      separateMinorPatch: false,
     },
 
     {
