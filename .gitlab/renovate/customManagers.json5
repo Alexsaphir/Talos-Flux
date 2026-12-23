@@ -2,6 +2,16 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   customManagers: [
     {
+      // Targets Grafana `Grafana.spec.version`.
+      description: 'Detect Grafana version field',
+      customType: 'regex',
+      managerFilePatterns: ['/.+\\.ya?ml$/'],
+      matchStrings: [
+        'version:\\s+(?<depName>[^@\\s]+):(?<currentValue>[^@\\s/]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?',
+      ],
+      datasourceTemplate: 'docker',
+    },
+    {
       description: "Process CNPG ImageCatalog extension image references",
       customType: "regex",
       managerFilePatterns: [

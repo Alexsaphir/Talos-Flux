@@ -15,15 +15,5 @@
       versioning: 'regex:^RELEASE\\.(?<major>\\d+)-(?<minor>\\d+)-(?<patch>\\d+)T.*Z(-(?<compatibility>.*))?$',
       matchPackageNames: ['docker.io/pgsty/silo'],
     },
-    {
-      // Targets Grafana `Grafana.spec.version`.
-      description: 'Detect Grafana version field',
-      customType: 'regex',
-      managerFilePatterns: ['/.+\\.ya?ml$/'],
-      matchStrings: [
-        'version:\\s+(?<depName>[^@\\s]+):(?<currentValue>[^@\\s/]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?',
-      ],
-      datasourceTemplate: 'docker',
-    }
   ],
 }
