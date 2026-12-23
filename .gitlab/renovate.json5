@@ -29,6 +29,10 @@
     'prIgnoreNotification',
   ],
   rebaseWhen: 'behind-base-branch',
+  registryAliases: {
+    // Renovate does not expand GitLab predefined variables (used by CI components)
+    '$CI_SERVER_FQDN': 'gitlab.alexsaphir.com',
+  },
   packageRules: [
     {
       description: 'Hold Rook-Ceph at v1.19.x',
