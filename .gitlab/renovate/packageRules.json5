@@ -2,6 +2,14 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   packageRules: [
     {
+      // The presets alias mirror.gcr.io to docker.io, then rename helmfile deps to the aliased name.
+      // Renovate no longer finds that name in the file and fails with "depName mismatch".
+      description: 'Keep the mirror name for envoy-gateway in helmfile',
+      matchManagers: ['helmfile'],
+      matchPackageNames: ['docker.io/envoyproxy/gateway-helm'],
+      overrideDepName: 'mirror.gcr.io/envoyproxy/gateway-helm',
+    },
+    {
       description: 'Use custom versioning for Silo',
       matchDatasources: ['docker'],
       versioning: 'regex:^RELEASE\\.(?<major>\\d+)-(?<minor>\\d+)-(?<patch>\\d+)T.*Z(-(?<compatibility>.*))?$',
