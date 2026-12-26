@@ -7,3 +7,4 @@ allowedRoles:
 allowedKubernetesNamespaces:
   - ai
   - system-upgrade
+  - kube-system
