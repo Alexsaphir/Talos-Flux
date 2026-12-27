@@ -22,11 +22,12 @@ packages:
   - name: bitwarden/sdk-sm@bws-v2.1.0
 
   # Talos
-  - name: siderolabs/talos@v1.15.0-rc.0
-  - name: postfinance/topf@v0.7.0-rc.0
+  - name: siderolabs/talos@v1.15.0
+  - name: postfinance/topf@v0.7.0
 
   # Cluster
   - name: fluxcd/flux2@v2.10.2
+  - name: home-operations/flate@v0.8.3
   - name: cilium/cilium-cli@v0.20.3
 
   # Kubernetes
@@ -42,4 +43,3 @@ packages:
   - name: opentofu/opentofu@v1.13.13
   - name: gruntwork-io/terragrunt@v1.2.4
   - name: hashicorp/terraform@v1.17.3
-  - name: home-operations/flate@v0.8.3
