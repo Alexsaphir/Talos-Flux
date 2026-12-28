@@ -13,20 +13,21 @@ spec:
         tag: 0.8.3
 
   values:
-    service:
-      registry:
-        hostPort: 29999
-        topologyAwareHintsEnabled: false
-
-    serviceMonitor:
-      enabled: true
-
     spegel:
+      containerdMirrorAdd: false
       containerdSock: /run/containerd/containerd.sock
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
 
       registryFilters:
         - '.*:latest$'
+
+    service:
+      registry:
+        nodePort: 30020
+        topologyAwareHintsEnabled: false
+
+    serviceMonitor:
+      enabled: true
 
   postRenderers:
     - kustomize:

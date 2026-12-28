@@ -24,6 +24,7 @@ packages:
   # Talos
   - name: siderolabs/talos@v1.15.0
   - name: postfinance/topf@v0.7.0
+  - name: kubernetes-sigs/cri-tools/crictl@v1.38.0
 
   # Cluster
   - name: fluxcd/flux2@v2.10.2
