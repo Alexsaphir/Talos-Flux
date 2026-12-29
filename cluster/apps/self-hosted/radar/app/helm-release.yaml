@@ -9,12 +9,18 @@ spec:
     kind: OCIRepository
     spec:
       interval: 5m
-      url: oci://ocharted.alexsaphir.com/skyhook-io.github.io/helm-charts/radar
+      url: oci://ghcr.io/skyhook-io/charts/radar
       ref:
         tag: 1.25.1
 
   values:
     fullnameOverride: *app
+
+    disableHelmWrite: true
+    disableSelfUpgrade: true
+    usageReporting:
+      enabled: false
+    hideCloudHints: true
 
     rbac:
       traffic: true
@@ -22,9 +28,13 @@ spec:
       podLogs: true
       # portForward: true
       additionalCrdGroups:
+        - csi.ceph.io
         - dragonflydb.io
+        - monitoring.giantswarm.io
+        - observability.giantswarm.io
         - policy
         - policy.networking.k8s.io
+        - tuppr.home-operations.com
 
     mcp:
       enabled: false
