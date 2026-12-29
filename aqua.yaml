@@ -38,7 +38,7 @@ packages:
 
   - name: helm/helm@v4.3.3
   - name: kubernetes-sigs/kustomize@kustomize/v5.8.3
-  - name: helmfile/helmfile@v1.9.0
+  - name: helmfile/helmfile@v1.10.0
 
   # Infrastructure
   - name: opentofu/opentofu@v1.13.14
