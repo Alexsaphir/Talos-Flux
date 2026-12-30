@@ -18,6 +18,7 @@ resources:
   - tracearr/ks.yaml
 
   - audiobookshelf/ks.yaml
+  - bindery/ks.yaml
 
   - arr
   - get
