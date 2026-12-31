@@ -109,8 +109,8 @@ spec:
         server: nas.hosts.alexsaphir.com
         path: /mnt/user/Media/
         globalMounts:
-          - path: /media/Library
-            subPath: ByProfile
+          - path: /media/Books
+            subPath: Books
 
       tmpfs:
         type: emptyDir
