@@ -11,7 +11,7 @@ packages:
   - name: go-task/task@v3.55.0
 
   # JSON/YAML utils
-  - name: homeport/dyff@v1.13.0
+  - name: homeport/dyff@v1.13.1
   - name: jqlang/jq@jq-1.8.2
   - name: mikefarah/yq@v4.55.1
   - name: oxc-project/oxc/oxfmt@oxfmt_v0.80.0
