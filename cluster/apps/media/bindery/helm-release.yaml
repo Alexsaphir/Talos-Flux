@@ -36,6 +36,8 @@ spec:
               BINDERY_AUDIOBOOK_DIR: /media/Books/audiobooks
               BINDERY_DOWNLOAD_DIR: /media/Downloads/nzbget
 
+              BINDERY_CONTACT: bindery@${DOMAIN_NAME}
+
               BINDERY_LOCAL_AUTH_ENABLED: false
               BINDERY_OIDC_REDIRECT_BASE_URL: 'https://{{ .Release.Name }}.${DOMAIN_NAME}'
               BINDERY_OIDC_AUTHELIA_ISSUER: 'https://auth.${DOMAIN_NAME}'
