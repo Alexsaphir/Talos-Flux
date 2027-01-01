@@ -28,7 +28,7 @@ packages:
 
   # Cluster
   - name: fluxcd/flux2@v2.10.2
-  - name: home-operations/flate@v0.8.3
+  - name: home-operations/flate@v0.8.4
   - name: cilium/cilium-cli@v0.20.3
 
   # Kubernetes
