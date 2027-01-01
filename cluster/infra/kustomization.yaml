@@ -22,4 +22,5 @@ resources:
 
   - database
   - kube-auth
+  - identity-system
   - spiffe
