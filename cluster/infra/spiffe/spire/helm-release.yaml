@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ocharted.alexsaphir.com/spiffe.github.io/helm-charts-hardened/spire
       ref:
-        tag: 0.31.2
+        tag: 0.32.0
 
   dependsOn:
     - name: spire-crds
