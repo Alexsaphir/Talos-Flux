@@ -1,0 +1,82 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDInstance
+metadata:
+  name: pocket-id
+spec:
+  annotations:
+    reloader.stakater.com/auto: 'true'
+
+  image: ghcr.io/pocket-id/pocket-id:v3.6.0@sha256:ac9641f9d6edf9f98f02aa946706206fea63ffe18e8d7c05fe142c8f03b9de21
+
+  uiConfigDisabled: true
+  replicas: 2
+
+  analyticsDisabled: true
+  auditLogRetentionDays: 180
+  versionCheckDisabled: true
+  timezone: '${TIMEZONE}'
+
+  emailNotifications:
+    loginCodes: disabled
+    verificationMode: optional
+
+  appUrl: 'https://ids.${DOMAIN_NAME}'
+
+  tls:
+    secretRef:
+      name: pocket-id-tls
+  serviceTemplate:
+    ports:
+      - name: https
+        port: 443
+        targetPort: 1411
+        protocol: TCP
+  route:
+    enabled: true
+    parentRefs:
+      - name: envoy
+        namespace: envoy-system
+    hostnames:
+      - 'ids.${DOMAIN_NAME}'
+
+  databaseUrl:
+    valueFrom:
+      secretKeyRef:
+        name: database-pocket-id
+        key: POSTGRES_URL
+  encryptionKey:
+    valueFrom:
+      secretKeyRef:
+        name: &secret pocket-id-secret
+        key: ENCRYPTION_KEY
+
+  smtp:
+    host: mailpit.kube-system.svc.cluster.local
+    port: 1025
+    from: 'pocket-id@talos.${DOMAIN_NAME}'
+
+  fileBackend: database
+  persistence:
+    enabled: false
+
+  logging:
+    level: info
+    json: true
+
+  metrics:
+    enabled: true
+
+  podDisruptionBudget:
+    enabled: true
+  podTemplate:
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: pocket-id
+              matchLabelKeys:
+                - pod-template-hash

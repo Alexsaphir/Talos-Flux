@@ -9,3 +9,4 @@ replacements:
   - path: ../../components/replacements/ks.yaml
 resources:
   - pocket-id-operator/ks.yaml
+  - pocket-id/ks.yaml

@@ -1,0 +1,19 @@
+---
+apiVersion: db.movetokube.com/v1alpha1
+kind: Postgres
+metadata:
+  name: &app pocket-id
+spec:
+  database: *app
+  dropOnDelete: false
+---
+apiVersion: db.movetokube.com/v1alpha1
+kind: PostgresUser
+metadata:
+  name: &app pocket-id
+
+spec:
+  role: *app
+  database: *app
+  secretName: database
+  privileges: OWNER

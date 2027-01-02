@@ -1,0 +1,15 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: pocket-id
+spec:
+  targetRefs:
+    - group: ''
+      kind: Service
+      name: pocket-id
+      sectionName: http
+
+  validation:
+    hostname: 'ids.${DOMAIN_NAME}'
+    wellKnownCACertificates: System
